@@ -4,4 +4,4 @@ Should always be at the commit that was most recently published to [crates.io](h
 
 ## `dev`
 
-The development branch. Contains all changes that will be included in the next publish to [crates.io](http://crates.io/crate/deepgram). In the majority of cases, all pull requests should be pointed at this branch.
+The development branch. Contains all changes that will be included in the next publish to [crates.io](http://crates.io/crate/deepgram). In the majority of cases, pull requests should use this branch as the base.
