@@ -22,8 +22,13 @@ export RUSTDOCFLAGS='-D warnings'
 # Make sure a minimal Cargo.lock isn't lingering around
 cargo update
 
-# Run this command to reset Cargo.lock on exit, even if aborting
-trap 'cargo update --quiet' EXIT
+# Keep a copy of the original Cargo.toml so it can be reset once finished
+cp Cargo.toml git-hook-targets/Cargo.toml.tmp
+
+# Run this command on exit, even if aborting
+# Resets Cargo.toml
+# Resets Cargo.lock
+trap 'mv git-hook-targets/Cargo.toml.tmp Cargo.toml; cargo update --quiet' EXIT
 
 ##### CI TESTS BEGIN #####
 
@@ -43,16 +48,25 @@ cargo fmt --check --all
 cargo doc --workspace --all-features
 
 # Audit
+cargo hack --remove-dev-deps
+cargo generate-lockfile
 cargo audit
+cp git-hook-targets/Cargo.toml.tmp Cargo.toml
 
 # Minimal Versions
 export CARGO_TARGET_DIR='git-hook-targets/minimal-versions'
 rustup run nightly cargo generate-lockfile -Z minimal-versions
 rustup run nightly cargo build --all-targets --all-features -Z minimal-versions
 rustup run nightly cargo test --all --all-features -Z minimal-versions
+
+# Minimal Versions Without Dev Dependencies
+export CARGO_TARGET_DIR='git-hook-targets/minimal-versions-no-dev-deps'
+cargo hack --remove-dev-deps
+rustup run nightly cargo generate-lockfile -Z minimal-versions
+rustup run nightly cargo build --all-features -Z minimal-versions
 ```
 
-Note that the script shown above is based on the CI tests from [`3ef73f4`](https://github.com/deepgram-devs/deepgram-rust-sdk/commit/3ef73f4c232a642394300cbf0067a209bc0432cb). If they have been changed since then, you may have to modify the script to match it. If you do, consider updating this wiki page to help others!
+Note that the script shown above is based on the CI tests from [`33a00c9`](https://github.com/deepgram-devs/deepgram-rust-sdk/commit/33a00c912df8c42253c0f2d0b9e04a016efea818). If they have been changed since then, you may have to modify the script to match it. If you do, consider updating this wiki page to help others!
 
 When you run this, you'll notice that it creates a new directory for Cargo targets. This isn't necessary, but it prevents the entire build cache from being invalidated every single time because of the different build options.
 
