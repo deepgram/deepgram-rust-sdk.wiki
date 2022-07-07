@@ -1,8 +1,8 @@
 *A guide on when to bump versions*
 
 Bumping involves increasing a field by 1, then resetting all lesser fields.
-This can be done using the `scripts/version` script.
-There is no need to bump if one of an equal or higher level has already occurred since last publish.
+This can be done using the `cargo set-version --bump <BUMP>` from [`cargo-edit`](https://crates.io/crates/cargo-edit).
+There is no need to bump major, minor, or patch if a bump of an equal or higher level has already occurred since last publish.
 
 | Field | When to bump                                                                       | How much to bump                            | What to reset to |
 | :---- | :--------------------------------------------------------------------------------- | :------------------------------------------ | :--------------: |
@@ -12,7 +12,7 @@ There is no need to bump if one of an equal or higher level has already occurred
 | Alpha | Right before merging a PR *iff* some other bump has not already occurred in the PR | 1 higher than what it currently is on `dev` |        1         |
 
 It's okay if this is not followed perfectly.
-In that case, make an extra commit that sets the version to what it should be.
+In that case, make an extra commit that sets the version to what it should be at this point.
 It's only critical to make sure the version is correct right before a publish.
 
 **Note:** Until this package reaches version `1.0.0`, `_.x._` serves as the major field
