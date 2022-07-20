@@ -1,7 +1,7 @@
 *A guide on when to bump versions*
 
 Bumping involves increasing a field by 1, then resetting all lesser fields.
-This can be done using the `cargo set-version --bump <BUMP>` from [`cargo-edit`](https://crates.io/crates/cargo-edit).
+This can be done using the `cargo set-version --bump <BUMP>` command from [`cargo-edit`](https://crates.io/crates/cargo-edit).
 There is no need to bump major, minor, or patch if a bump of an equal or higher level has already occurred since last publish.
 
 | Field | When to bump                                                                       | How much to bump                            | What to reset to |
