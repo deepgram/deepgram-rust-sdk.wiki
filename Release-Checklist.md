@@ -6,6 +6,6 @@ It would probably be best to automate as much of this as possible, but for now w
 4. Open then merge a pull request from `dev` into `main`
 5. Fast-forward `dev` to `main`
 6. Make a lightweight Git tag with the version number (without `v` prefix)
-7. Make a release on GitHub for the tag (auto-generated release notes are fine)
-8. Run `cargo package` and upload the `target/package/deepgram-[VERSION].crate` file to the GitHub release
+7. Run `cargo package`
+8. Make a release on GitHub for the tag (auto-generated release notes are fine) attaching the `target/package/deepgram-[VERSION].crate` file generated in the previous step
 9. On the `dev` branch, run `cargo set-version --bump alpha`, then commit and push the results
